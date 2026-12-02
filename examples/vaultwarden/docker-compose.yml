@@ -1,3 +1,10 @@
+# Location on the server: /home/ops/stacks/vault/docker-compose.yml
+# Run with: cd /home/ops/stacks/vault && sudo docker compose up -d
+
+# Pin the project name: by default Compose derives it from the directory
+# name, so renaming the directory would otherwise change it.
+name: stack-vault
+
 services:
   caddy:
     image: caddy:2
@@ -9,8 +16,10 @@ services:
       - "443:443/udp"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      # Bind mounts inside the stack directory (not named volumes), so that
+      # archiving the directory is a complete backup of the stack.
+      - ./caddy_data:/data
+      - ./caddy_config:/config
     networks: [proxy]
 
   vaultwarden:
@@ -20,8 +29,10 @@ services:
     environment:
       # Replace with your own domain.
       DOMAIN: "https://vault.example.com"
-      # Set to "false" once everyone has registered.
-      SIGNUPS_ALLOWED: "true"
+      # Registration is closed. To add a family member, open it temporarily
+      # (or invite via /admin), then close it again. Apply changes with
+      # `docker compose up -d` — `restart` does NOT re-read the environment.
+      SIGNUPS_ALLOWED: "false"
       # Loaded from .env (copy .env.example to .env and fill it in).
       ADMIN_TOKEN: "${ADMIN_TOKEN}"
     volumes:
@@ -30,7 +41,3 @@ services:
 
 networks:
   proxy:
-
-volumes:
-  caddy_data:
-  caddy_config:

@@ -1,5 +1,5 @@
-volumes:
-  etc_wireguard:
+# Location on the server: /home/ops/stacks/wg-easy/docker-compose.yml
+# Start this stack FIRST: it creates the "wg" network that AdGuard joins.
 
 services:
   wg-easy:
@@ -10,13 +10,20 @@ services:
       wg:
         ipv4_address: 10.42.42.42
     volumes:
-      - etc_wireguard:/etc/wireguard
+      # WireGuard keys and client configs live inside the stack directory.
+      - ./etc_wireguard:/etc/wireguard
       - /lib/modules:/lib/modules:ro
     ports:
       - "51820:51820/udp"
-      # Admin panel. Close this to the outside (remove from the cloud
-      # firewall) after initial setup — reach the panel over the VPN instead.
+      # Admin panel. It is closed in the cloud firewall and reached only over
+      # the VPN (http://10.8.0.1:51821) or an SSH tunnel. For a second layer,
+      # bind it to loopback instead: "127.0.0.1:51821:51821/tcp".
       - "51821:51821/tcp"
+    environment:
+      # The panel is served over plain HTTP. Acceptable only because it is
+      # never exposed publicly — traffic to it is inside the WireGuard tunnel
+      # or an SSH tunnel.
+      - INSECURE=true
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
@@ -27,7 +34,7 @@ services:
 
 networks:
   wg:
-    # Named so AdGuard can attach to it as an external network.
+    # Fixed name so AdGuard can attach to it as an external network.
     name: wg
     driver: bridge
     ipam:

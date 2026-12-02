@@ -3,22 +3,36 @@
 *.env
 !.env.example
 
-# Service data volumes
+# Service data (bind mounts inside each stack directory)
 vw-data/
+caddy_data/
+caddy_config/
 adguard_work/
 adguard_conf/
 etc_wireguard/
 
 # WireGuard client configs and keys
 *.conf
+!examples/ssh/00-hardening.conf
 *.key
 wg0*
+!examples/nuc/wg0.conf.example
 
-# Backups
+# Backups (plain and age-encrypted)
 backups/
 *.sqlite3
 *.tar.gz
+*.age
+
+# age private key
+age-key.txt
+*.agekey
 
 # OS noise
 .DS_Store
 Thumbs.db
+
+
+SECURITY_AUDIT.md
+rapport-kilde/
+*.pdf

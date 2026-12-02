@@ -21,6 +21,10 @@ Only the password manager and the VPN port are reachable from the internet. Ever
 
 The VPN server runs on the VPS. The home NUC and all personal devices connect to it as clients, so they all share one private subnet. From anywhere in the world, once connected to the VPN, I can reach the home server over SSH or open Immich using its internal address — as if I were home on the same Wi-Fi — without exposing the home server to the internet at all.
 
+## Backups in one paragraph
+
+Every night the VPS takes a consistent snapshot of the password database, and once a month it archives every service directory in full. Both are encrypted on the server with an `age` public key — the private key never touches a server. Three other machines (a second VPS, the home NUC, and a personal PC) pull the encrypted files using an SSH key that can do nothing except read that one folder. See [deployment step 13](docs/deployment.md#13-backups).
+
 ## Repository structure
 
 ```
@@ -29,24 +33,33 @@ The VPN server runs on the VPS. The home NUC and all personal devices connect to
 ├── docs/
 │   ├── architecture.md           # design decisions and why they were made
 │   ├── deployment.md             # step-by-step setup from a clean server
-│   ├── security.md               # threat model, hardening, real incidents
+│   ├── security.md               # threat model, hardening, backups, real incidents
 │   └── images/                   # screenshots and diagrams
-└── examples/                     # ready-to-use compose files (sanitized)
+└── examples/                     # ready-to-use files (sanitized)
     ├── vaultwarden/
     │   ├── docker-compose.yml
     │   ├── Caddyfile
     │   └── .env.example
     ├── wg-easy/
     │   └── docker-compose.yml
-    └── adguard/
-        └── docker-compose.yml
+    ├── adguard/
+    │   └── docker-compose.yml
+    ├── ssh/
+    │   └── 00-hardening.conf     # no root login, no passwords, AllowUsers ops
+    ├── backup/
+    │   ├── vw-backup.sh          # daily hot backup, age-encrypted
+    │   ├── vw-monthly.sh         # monthly cold archive of all stacks
+    │   ├── authorized_keys.example   # read-only rrsync pull key
+    │   └── pull-crontab.example  # schedule on the pulling machines
+    └── nuc/
+        └── wg0.conf.example      # split-tunnel WireGuard client
 ```
 
 ## Documentation
 
 - [Architecture](docs/architecture.md) — the two-node design, the VPN hub, and the reasoning behind each technology choice.
-- [Deployment guide](docs/deployment.md) — a chronological walkthrough from renting the VPS to running every service.
-- [Security](docs/security.md) — the real threat landscape, the move from fail2ban to key-only SSH, and lessons learned from actual mistakes.
+- [Deployment guide](docs/deployment.md) — a chronological walkthrough from renting the VPS to running every service and its backups.
+- [Security](docs/security.md) — the real threat landscape, key-only SSH without root, encrypted pull-based backups, and lessons learned from actual mistakes.
 
 ## A note on the example values
 
@@ -55,9 +68,9 @@ All domains, IP addresses, and tokens in this repository are placeholders:
 - `example.com` / `vault.example.com` — replace with your own domain
 - `203.0.113.10` — replace with your server's public IP
 - `10.42.42.0/24` — the internal Docker network (a private range, safe to keep)
-- every secret (`ADMIN_TOKEN`, passwords) must be generated yourself — see `.env.example`
+- every secret (`ADMIN_TOKEN`, passwords, the `age` key pair, SSH keys) must be generated yourself — see `.env.example` and `examples/backup/`
 
-Never commit real secrets. The included `.gitignore` already excludes `.env` files and data volumes.
+Never commit real secrets. The included `.gitignore` already excludes `.env` files, service data directories, backups and private keys.
 
 ## License
 

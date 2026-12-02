@@ -1,11 +1,14 @@
+# Location on the server: /home/ops/stacks/adguard/docker-compose.yml
+# Start AFTER wg-easy: the "wg" network must already exist.
+
 services:
   adguard:
     image: adguard/adguardhome:latest
     container_name: adguard
     restart: unless-stopped
     volumes:
-      - /etc/docker/volumes/adguard/adguard_work:/opt/adguardhome/work
-      - /etc/docker/volumes/adguard/adguard_conf:/opt/adguardhome/conf
+      - ./adguard_work:/opt/adguardhome/work
+      - ./adguard_conf:/opt/adguardhome/conf
     networks:
       wg:
         ipv4_address: 10.42.42.43

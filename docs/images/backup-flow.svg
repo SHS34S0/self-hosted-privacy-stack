@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="pull" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3fbf8f"/>
+    </marker>
+    <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa0a6"/>
+    </marker>
+  </defs>
+  <rect width="760" height="520" fill="#1f1f1f"/>
+
+  <!-- VPS -->
+  <rect x="30" y="24" width="700" height="226" rx="14" fill="none" stroke="#5a5a5a" stroke-dasharray="6 5"/>
+  <text x="50" y="52" fill="#e8e8e8" font-size="16" font-weight="600">VPS (Vultr) — /home/ops</text>
+
+  <rect x="50" y="70" width="190" height="62" rx="8" fill="#17406f" stroke="#2f6db3"/>
+  <text x="145" y="96" fill="#e8f0fb" font-size="14" font-weight="600" text-anchor="middle">stacks/vault/vw-data</text>
+  <text x="145" y="116" fill="#a9c4e6" font-size="12" text-anchor="middle">live Vaultwarden DB</text>
+
+  <rect x="50" y="160" width="190" height="62" rx="8" fill="#17406f" stroke="#2f6db3"/>
+  <text x="145" y="186" fill="#e8f0fb" font-size="14" font-weight="600" text-anchor="middle">stacks/ (all 3 stacks)</text>
+  <text x="145" y="206" fill="#a9c4e6" font-size="12" text-anchor="middle">configs + data, bind mounts</text>
+
+  <rect x="290" y="70" width="190" height="62" rx="8" fill="#3a3a3a" stroke="#6b6b6b"/>
+  <text x="385" y="94" fill="#eeeeee" font-size="13" font-weight="600" text-anchor="middle">daily 03:30 · hot</text>
+  <text x="385" y="113" fill="#bdbdbd" font-size="12" text-anchor="middle">vaultwarden backup → age</text>
+
+  <rect x="290" y="160" width="190" height="62" rx="8" fill="#3a3a3a" stroke="#6b6b6b"/>
+  <text x="385" y="184" fill="#eeeeee" font-size="13" font-weight="600" text-anchor="middle">monthly 1st 04:00 · cold</text>
+  <text x="385" y="203" fill="#bdbdbd" font-size="12" text-anchor="middle">stop → tar | age → start</text>
+
+  <rect x="530" y="70" width="180" height="152" rx="8" fill="#14503f" stroke="#2f9c78"/>
+  <text x="620" y="98" fill="#e3f6ee" font-size="14" font-weight="600" text-anchor="middle">backups/</text>
+  <text x="620" y="124" fill="#a8dcc7" font-size="12" text-anchor="middle">vw_*.sqlite3.age</text>
+  <text x="620" y="142" fill="#a8dcc7" font-size="12" text-anchor="middle">keep 14 days</text>
+  <text x="620" y="172" fill="#a8dcc7" font-size="12" text-anchor="middle">monthly/stacks_*.tar.age</text>
+  <text x="620" y="190" fill="#a8dcc7" font-size="12" text-anchor="middle">keep 180 days</text>
+  <text x="620" y="211" fill="#7fbfa6" font-size="11" text-anchor="middle">encrypted only</text>
+
+  <line x1="240" y1="101" x2="288" y2="101" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#flow)"/>
+  <line x1="240" y1="191" x2="288" y2="191" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#flow)"/>
+  <line x1="480" y1="101" x2="528" y2="101" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#flow)"/>
+  <line x1="480" y1="191" x2="528" y2="191" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#flow)"/>
+
+  <!-- restricted key -->
+  <rect x="460" y="262" width="280" height="50" rx="8" fill="#2a2a2a" stroke="#5a5a5a"/>
+  <text x="600" y="282" fill="#e8e8e8" font-size="12" font-weight="600" text-anchor="middle">restricted SSH key</text>
+  <text x="600" y="300" fill="#bdbdbd" font-size="11" text-anchor="middle" font-family="Consolas, monospace">rrsync -ro /home/ops/backups,restrict</text>
+
+  <!-- pullers -->
+  <rect x="40" y="360" width="200" height="70" rx="8" fill="#3a3a3a" stroke="#6b6b6b"/>
+  <text x="140" y="388" fill="#eeeeee" font-size="14" font-weight="600" text-anchor="middle">Second VPS</text>
+  <text x="140" y="408" fill="#bdbdbd" font-size="12" text-anchor="middle">cron 05:00 · 30 / 365 days</text>
+
+  <rect x="280" y="360" width="200" height="70" rx="8" fill="#14503f" stroke="#2f9c78"/>
+  <text x="380" y="388" fill="#e3f6ee" font-size="14" font-weight="600" text-anchor="middle">Home NUC</text>
+  <text x="380" y="408" fill="#a8dcc7" font-size="12" text-anchor="middle">cron · 30 / 365 days</text>
+
+  <rect x="520" y="360" width="200" height="70" rx="8" fill="#3a3a3a" stroke="#6b6b6b"/>
+  <text x="620" y="388" fill="#eeeeee" font-size="14" font-weight="600" text-anchor="middle">Personal PC</text>
+  <text x="620" y="408" fill="#bdbdbd" font-size="12" text-anchor="middle">manual pull · holds age private key</text>
+
+  <path d="M140,358 C140,330 450,330 560,314" fill="none" stroke="#3fbf8f" stroke-width="1.8" marker-end="url(#pull)"/>
+  <path d="M380,358 C380,340 560,340 590,314" fill="none" stroke="#3fbf8f" stroke-width="1.8" marker-end="url(#pull)"/>
+  <path d="M620,358 L620,314" fill="none" stroke="#3fbf8f" stroke-width="1.8" marker-end="url(#pull)"/>
+  <path d="M620,262 L620,224" fill="none" stroke="#3fbf8f" stroke-width="1.8" marker-end="url(#pull)"/>
+
+  <!-- legend -->
+  <line x1="40" y1="466" x2="80" y2="466" stroke="#3fbf8f" stroke-width="2"/>
+  <text x="90" y="470" fill="#cfcfcf" font-size="12">pull: the destination connects to the VPS, read-only — the VPS holds no key to any destination</text>
+  <line x1="40" y1="492" x2="80" y2="492" stroke="#9aa0a6" stroke-width="2"/>
+  <text x="90" y="496" fill="#cfcfcf" font-size="12">encrypted on the VPS with the age public key — nothing leaves the server in plain text</text>
+</svg>

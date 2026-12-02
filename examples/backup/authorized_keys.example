@@ -1,0 +1,13 @@
+# Line to add to /home/ops/.ssh/authorized_keys on the VPS.
+#
+# This key is used ONLY by the machines that pull backups. It can do exactly
+# one thing: run rsync read-only inside /home/ops/backups.
+#   command="..."  forced command — whatever the client asks, rrsync runs
+#   -ro            read-only: the client can download, never upload or delete
+#   restrict       no shell, no PTY, no port/agent/X11 forwarding
+#
+# Check: `ssh -i ~/.ssh/vultr_backup ops@203.0.113.10` must fail with
+#   rrsync error: Not invoked via sshd
+#
+# rrsync ships with the rsync package (Ubuntu: /usr/bin/rrsync).
+command="/usr/bin/rrsync -ro /home/ops/backups",restrict ssh-ed25519 AAAA...REPLACE_WITH_PULL_PUBLIC_KEY backup-pull-from-vps

@@ -1,0 +1,18 @@
+# User crontab on a machine that PULLS backups from the VPS
+# (second VPS, home NUC). Edit with: crontab -e
+#
+# Pull model: the destination connects to the VPS, never the other way
+# round. The internet-facing VPS holds no key that leads to these machines,
+# so a compromised VPS cannot reach them or delete copies already pulled.
+#
+# The source path ":/" is relative: rrsync has already locked the root to
+# /home/ops/backups, so "/" means "the root of the allowed folder".
+#
+# 05:00 — pull (after the 03:30 daily and the 04:00 monthly backups)
+0 5 * * * rsync -az -e "ssh -i /home/ubuntu/.ssh/vps_backup" ops@203.0.113.10:/ /home/ubuntu/vps-backups/ >> /home/ubuntu/backup-pull.log 2>&1
+# 05:30 — keep daily copies for 30 days (-maxdepth 1 leaves monthly/ alone)
+30 5 * * * find /home/ubuntu/vps-backups -maxdepth 1 -name 'vw_*.sqlite3.age' -mtime +30 -delete
+# 05:45 — keep monthly archives for 365 days
+45 5 * * * find /home/ubuntu/vps-backups/monthly -name 'stacks_*.tar.age' -mtime +365 -delete
+#
+# On a personal PC that is not always on, run the same rsync line by hand.
